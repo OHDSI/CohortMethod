@@ -1,6 +1,28 @@
 # Changelog
 
+## CohortMethod 6.0.3
+
+Bugfixes:
+
+1.  Fixed error caused by `dbplyr 2.6.0` caused `sum` the variable to be
+    confused with `sum` the function.
+
+## CohortMethod 6.0.2
+
+CRAN release: 2026-05-08
+
+Bugfixes:
+
+- Fixed error where two study population settings could lead to
+  different populations but were considered equivalent for propensity
+  score fitting, causing errors due to missing persons.
+
+- Fixed error when exposure cohorts were empty and using `maxCohortSize`
+  \> 0.
+
 ## CohortMethod 6.0.1
+
+CRAN release: 2026-03-21
 
 Changes:
 

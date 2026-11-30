@@ -1,8 +1,8 @@
 Package: CohortMethod
 Type: Package
 Title: Comparative Cohort Method with Large Scale Propensity and Outcome Models
-Version: 6.0.2
-Date: 2026-04-08
+Version: 6.0.3
+Date: 2026-06-22
 Authors@R: c(
 	person("Martijn", "Schuemie", , "schuemie@ohdsi.org", role = c("aut", "cre")),
 	person("Marc", "Suchard", role = c("aut")),
@@ -29,7 +29,7 @@ BugReports: https://github.com/OHDSI/CohortMethod/issues
 Depends:
 	R (>= 4.1.0),
 	DatabaseConnector (>= 6.0.0),
-	Cyclops (>= 3.6.0),
+	Cyclops (>= 4.0.2),
 	FeatureExtraction  (>= 3.0.0),
 	Andromeda (>= 0.6.3)
 Imports:
@@ -64,10 +64,13 @@ Suggests:
 	RSQLite,
 	ResultModelManager,
 	markdown,
-	PSweight
+	PSweight,
+	sandwich
+Remotes:
+	ohdsi/Cyclops@develop
 SystemRequirements: Java
 LinkingTo: Rcpp
 NeedsCompilation: yes
-RoxygenNote: 7.3.3
 Roxygen: list(markdown = TRUE)
 Encoding: UTF-8
+Config/roxygen2/version: 8.0.0
