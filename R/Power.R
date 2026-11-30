@@ -62,7 +62,14 @@ computeMdrr <- function(population, alpha = 0.05, power = 0.8, twoSided = TRUE, 
     twoSided = twoSided,
     modelType = modelType
   )
-  se <- 1 / sqrt(totalEvents * pTarget * (1 - pTarget))
+  if (totalEvents == 0) {
+    se <- Inf
+  } else if (modelType == "logistic") {
+    pBaseline <- totalEvents / totalSubjects
+    se <- sqrt(1 / (totalEvents * (1 - pBaseline) * pTarget * (1 - pTarget)))
+  } else {
+    se <- 1 / sqrt(totalEvents * pTarget * (1 - pTarget))
+  }
   result <- data.frame(
     targetPersons = length(unique(population$personSeqId[population$treatment == 1])),
     comparatorPersons = length(unique(population$personSeqId[population$treatment == 0])),

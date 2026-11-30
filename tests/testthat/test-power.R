@@ -58,6 +58,20 @@ test_that("Exported computeMdrrFromAggregateStats matches computeMdrr", {
   expect_error(CohortMethod::computeMdrrFromAggregateStats(pTarget = 0.5, totalEvents = 10, totalSubjects = 100, modelType = "poisson"))
 })
 
+test_that("computeMdrr reports the model-specific standard error", {
+  population <- data.frame(
+    personSeqId = 1:1000,
+    treatment = rep(c(1, 0), c(300, 700)),
+    outcomeCount = rep(c(1, 0), c(100, 900)),
+    timeAtRisk = 365
+  )
+
+  result <- computeMdrr(population, modelType = "logistic")
+  expected <- sqrt(1 / (100 * (1 - 0.1) * 0.3 * 0.7))
+  expect_equal(result$se, expected)
+  expect_equal(computeMdrr(transform(population, outcomeCount = 0), modelType = "logistic")$se, Inf)
+})
+
 test_that("computeMdrrFromAggregateStats argument checks", {
   # Zero events give Inf for any model type, as before the function was exported (runCmAnalyses
   # passes the outcome model type, which can be "poisson"):
