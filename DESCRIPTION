@@ -49,6 +49,7 @@ Imports:
 	checkmate,
 	EmpiricalCalibration,
 	jsonlite,
+	httr,
 	R6,
 	digest
 Suggests:
